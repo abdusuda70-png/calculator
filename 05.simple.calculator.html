@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>simple calculater</title>
+  <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+
+
+  <!--    header  -->
+
+
+  <div class="grid">
+    <div class="card">
+      <input type="text" id="num" readonly></input>
+      <h2 id="result"></h2>
+      <div>
+      <div id="button">
+
+  <!-- math items -->
+
+        <button class="oprator" id="ac"> AC</button>
+        <button  id="erase" >&#9003</button>
+        <button  id="oprator">+/-</button>
+        <button class="oprator" id="oprator">/</button>
+
+      <!-- math no-->
+
+        <button class="number" id="zero">7</button>
+        <button class="number" id="nine">8</button>
+        <button class="number"  id="eight">9</button>
+        <button class=" oprator"  id="seven">*</button>
+        <button class="number" id="six">4</button>
+        <button class="number" id="five">5</button>
+        <button class="number" id="four">6</button>
+        <button class="oprator" d="three">-</button>
+        <button class="number" id="two">1</button>
+        <button class="number" id="one">2</button>
+        <button class="number" id="c">3</button>
+        <button class="oprator" id="plus">+</button>
+        <button class="number" id="two">.</button>
+        <button class="number" id="one">0</button>
+        <button class="number" id="c">00</button>
+        <button id="equals">=</button>
+
+      </div>
+    </div>
+  </div>
+
+<!---   script    -->
+
+
+  <script> 
+
+    // variables
+
+    const input = document.querySelector('#num');
+    const erase = document.querySelector('#erase');
+    const buttons = document.querySelectorAll('.number');
+    const equals = document.querySelector('#equals');
+    const plus = document.querySelector('#plus');
+    const oprators = document.querySelectorAll('.oprator');
+
+    // add eventisners
+
+     erase.addEventListener("click", () => {
+      input.value = input.value.slice(0, -1);
+     })
+
+    buttons.forEach(button =>{
+      button.addEventListener("click", () =>{
+        input.value += button.textContent;
+      })
+    }) 
+
+    oprators.forEach(oprator =>{
+      oprator.addEventListener('click', ()=>{
+        input.value += oprator.textContent
+      })
+    })
+   
+    // equals
+
+    equals.addEventListener('click', function() {
+        let expresion = input.value;
+        let oprator; 
+        if(expresion.includes("+")){
+          oprator = "+";
+        }else if (expresion.includes("-")){
+          oprator = "-";
+        }else if (expresion.includes("*")){
+          oprator = "*";
+        }else if (expresion.includes("/")){
+          oprator = "/";
+        } 
+        let parts = expresion.split(oprator)
+        let first = Number(parts[0]);
+        let second = Number(parts[1]);
+        let results;
+        if (oprator === '+'){
+          results = first + second;
+        }else if (oprator === "-"){
+          results = first - second;
+        }else if (oprator === "*"){
+          results = first * second;
+        }else if (oprator === "/"){
+          results = first / second;
+        }
+
+
+        input.value= results
+    })
+    
+    
+
+  </script>
+
+</body>
+</html>
